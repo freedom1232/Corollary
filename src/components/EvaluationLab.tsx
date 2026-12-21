@@ -35,6 +35,7 @@ import {
 } from '../lib/eval-lab';
 import { t, tx, useLanguage } from '../lib/i18n';
 import { toolDefinitions } from '../lib/tools';
+import { useHashFocus } from '../lib/useHashFocus';
 import '../styles/lab.css';
 
 function formatRunTime(iso: string, lang: 'zh' | 'en') {
@@ -91,6 +92,7 @@ type RegressionDraft = {
   sourceFeedbackId: string;
   sourceRating?: AgentFeedbackRating;
   sourceDetail?: string;
+  evidenceIds: string[];
   mode: AgentMode;
   title: string;
   prompt: string;
@@ -130,6 +132,7 @@ function draftFromFeedback(
     sourceFeedbackId: event.id,
     sourceRating: event.rating,
     sourceDetail: event.detail,
+    evidenceIds: event.sourceEvidenceIds ?? [],
     mode,
     title: `${t(lang, 'Regression', '回归')} · ${agentModeLabel(mode, lang)} · ${ratingLabel(event.rating, lang)}`,
     prompt: event.sourcePrompt ?? '',
@@ -187,6 +190,7 @@ export default function EvaluationLab({
   customInsights: CustomInsight[];
 }) {
   const { lang } = useLanguage();
+  useHashFocus();
   const [runs, setRuns] = useState<EvalRun[]>(() => loadEvalRuns());
   const [activeRunId, setActiveRunId] = useState<string | null>(() => loadEvalRuns()[0]?.id ?? null);
   const [running, setRunning] = useState<EvalChannel | null>(null);
@@ -385,6 +389,7 @@ export default function EvaluationLab({
       sourceFeedbackId: draft.sourceFeedbackId,
       sourceRating: draft.sourceRating,
       sourceDetail: draft.sourceDetail,
+      evidenceIds: draft.evidenceIds,
     });
     setCustomCases(loadCustomEvalCases());
     setAgentFeedbackReviewed(draft.sourceFeedbackId, true);
@@ -683,6 +688,8 @@ export default function EvaluationLab({
                 const detail = item.sourceDetail ?? source?.detail ?? '';
                 return (
                   <li
+                    id={`eval-regression-${item.id}`}
+                    tabIndex={-1}
                     key={item.id}
                     data-eval-regression-case={item.id}
                     data-regression-enabled={item.enabled ? 'true' : 'false'}
@@ -765,6 +772,11 @@ export default function EvaluationLab({
                 {t(lang, 'Mode', '模式')}: <strong>{agentModeLabel(draft.mode, lang)}</strong>
                 {draft.sourceDetail && <span> · “{draft.sourceDetail.slice(0, 110)}”</span>}
               </div>
+              {draft.evidenceIds.length > 0 && (
+                <p className="lab-regression-mode" data-regression-evidence={draft.evidenceIds.length}>
+                  {t(lang, `Referenced evidence: ${draft.evidenceIds.length} finding(s)`, `关联证据：${draft.evidenceIds.length} 条发现`)}
+                </p>
+              )}
               <label className="lab-regression-field">
                 <span>{t(lang, 'Question / instruction to replay', '要重放的输入 / 指令')}</span>
                 <textarea

@@ -4215,7 +4215,7 @@ for (const [label, width, height] of [
         tabs: Array.from(bar?.querySelectorAll('[data-workspace-tab]') ?? []).map((node) => node.getAttribute('href')),
         current: bar?.querySelector('[data-workspace-tab][aria-current="page"]')?.getAttribute('data-workspace-tab') ?? null,
         next: bar?.querySelector('[data-workspace-next]')?.getAttribute('href') ?? null,
-        bagCount: bar?.querySelector('[data-evidence-bag] summary strong')?.textContent ?? '',
+        bagCount: bar?.querySelector('[data-evidence-bag] > summary strong')?.textContent ?? '',
         reportTab: bar?.querySelector('[data-workspace-tab="report"]')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
         duplicateNav: document.querySelectorAll('.wb-top-report, .report-back, .lab-top-right a').length,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
@@ -4238,7 +4238,7 @@ for (const [label, width, height] of [
   await page.goto(`${fileUrl}#/workbench`, { waitUntil: 'load' });
   await page.waitForSelector('[data-workspace-bar]');
   await page.waitForTimeout(500);
-  await page.locator('[data-evidence-bag] summary').click();
+  await page.locator('[data-evidence-bag] > summary').click();
   await page.waitForTimeout(100);
   const bag = await page.evaluate(() => ({
     items: document.querySelectorAll('.workspace-bag-list li').length,
@@ -4862,6 +4862,210 @@ for (const [label, width, height] of [
   await mobile.page.screenshot({ path: path.join(outDir, 'home-transition-hold-mobile.png') });
   await mobile.page.waitForSelector('.home-transition', { state: 'detached', timeout: 2500 });
   await mobile.context.close();
+}
+
+// 28. Workspace backup/import/clear and evidence-lineage deep links.
+{
+  const { context, page } = await newOfflinePage({ width: 1440, height: 1000 });
+  await page.goto(`${fileUrl}#/workbench`, { waitUntil: 'load' });
+  await page.waitForSelector('.wb-main');
+  await page.waitForTimeout(600);
+  await page.locator('[data-evidence-bag] > summary').click();
+  await page.locator('.workspace-bag-details').first().locator('summary').click();
+  await page.waitForTimeout(100);
+  const firstLineage = await page.evaluate(() => {
+    const insight = document.querySelector('.workspace-bag-details');
+    return {
+      id: insight?.getAttribute('data-lineage-id') ?? '',
+      refs: Array.from(insight?.querySelectorAll('.workspace-bag-ref') ?? []).map((node) => ({
+        kind: node.getAttribute('data-lineage-kind'),
+        href: node.getAttribute('href'),
+        label: node.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+      })),
+      count: insight?.querySelector('.workspace-bag-refcount')?.getAttribute('data-lineage-count'),
+    };
+  });
+  console.log('lineage base', JSON.stringify(firstLineage));
+  if (!firstLineage.id || firstLineage.refs.length < 2 ||
+      firstLineage.refs[0]?.kind !== 'brief' ||
+      !firstLineage.refs[0].href.startsWith('#/report?focus=report-finding-') ||
+      !firstLineage.refs.some((ref) => ref.kind === 'eval' && ref.label.includes('黄金任务')) ||
+      firstLineage.count !== String(firstLineage.refs.length)) {
+    failures.push('lineage: a selected finding does not show its decision-brief and golden-eval references');
+  }
+  const findingFocus = firstLineage.refs[0].href.split('focus=')[1];
+  await page.locator('.workspace-bag-ref.is-brief').first().click();
+  await page.waitForSelector('.report-paper', { timeout: 5000 });
+  await page.waitForTimeout(500);
+  const briefFocus = await page.evaluate(() => ({
+    hash: location.hash,
+    active: document.activeElement?.id ?? '',
+    exists: Boolean(document.getElementById(decodeURIComponent(location.hash.split('focus=')[1] ?? ''))),
+  }));
+  if (briefFocus.hash !== `#/report?focus=${findingFocus}` || briefFocus.active !== decodeURIComponent(findingFocus) || !briefFocus.exists) {
+    failures.push('lineage: clicking the decision-brief reference did not focus the matching finding section');
+  }
+
+  // Generate a PRD so the same finding now has section-level PRD references.
+  await page.goto(`${fileUrl}#/prd`, { waitUntil: 'load' });
+  await page.waitForSelector('[data-prd-page]');
+  await page.locator('[data-prd-input="productName"]').fill('证据引用验证');
+  await page.locator('[data-prd-generate]').click();
+  await page.waitForSelector('[data-prd-draft]');
+  await page.goto(`${fileUrl}#/workbench`, { waitUntil: 'load' });
+  await page.waitForSelector('.wb-main');
+  await page.waitForTimeout(500);
+  await page.locator('[data-evidence-bag] > summary').click();
+  const lineageDetails = page.locator(`.workspace-bag-details[data-lineage-id="${firstLineage.id}"]`);
+  await lineageDetails.locator('summary').click();
+  await page.waitForTimeout(100);
+  const prdLineage = await lineageDetails.locator('.workspace-bag-ref.is-prd').first().evaluate((node) => ({
+    href: node.getAttribute('href'),
+    label: node.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+  }));
+  console.log('lineage prd', JSON.stringify(prdLineage));
+  if (!prdLineage.href.startsWith('#/prd?focus=prd-section-') || !prdLineage.label.includes('PRD')) {
+    failures.push('lineage: generated PRD section references are missing');
+  }
+  const prdFocus = prdLineage.href.split('focus=')[1];
+  await lineageDetails.locator('.workspace-bag-ref.is-prd').first().click();
+  await page.waitForSelector('[data-prd-draft]', { timeout: 5000 });
+  await page.waitForTimeout(500);
+  const prdFocusRead = await page.evaluate(() => ({
+    hash: location.hash,
+    active: document.activeElement?.id ?? '',
+  }));
+  if (prdFocusRead.hash !== `#/prd?focus=${prdFocus}` || prdFocusRead.active !== decodeURIComponent(prdFocus)) {
+    failures.push('lineage: clicking the PRD reference did not focus the matching PRD section');
+  }
+
+  // A negative rating records which insights appeared in the result. The
+  // regression case keeps those ids, and the evidence bag links back to it.
+  await page.goto(`${fileUrl}#/workbench`, { waitUntil: 'load' });
+  await page.waitForSelector('.wb-main');
+  await page.waitForTimeout(550);
+  await page.locator('[data-agent-open]').click();
+  await page.waitForSelector('.agent-drawer');
+  await page.locator('[data-agent-tab="suggest"]').click();
+  await page.waitForSelector('[data-agent-task="suggest"]', { timeout: 5000 });
+  await page.waitForTimeout(160);
+  await page.locator('[data-agent-rate="insufficient"]').click();
+  await page.waitForTimeout(120);
+  const feedbackWithEvidence = await page.evaluate(() => JSON.parse(localStorage.getItem('corollary:agent-feedback') ?? '[]')[0]);
+  if (!Array.isArray(feedbackWithEvidence?.sourceEvidenceIds) || feedbackWithEvidence.sourceEvidenceIds.length === 0) {
+    failures.push('lineage: a negative rating did not capture the insights cited by the rated result');
+  }
+  await page.goto(`${fileUrl}#/eval`, { waitUntil: 'load' });
+  await page.waitForSelector('[data-eval-page]');
+  await page.waitForTimeout(250);
+  await page.locator('[data-feedback-regression]').first().click();
+  await page.waitForSelector('[data-eval-regression-editor]');
+  const evidenceNote = await page.locator('[data-regression-evidence]').getAttribute('data-regression-evidence');
+  await page.locator('[data-regression-save]').click();
+  await page.waitForTimeout(200);
+  const customCase = await page.evaluate(() => JSON.parse(localStorage.getItem('corollary:eval-custom-cases') ?? '[]')[0]);
+  console.log('lineage regression evidence', JSON.stringify({ feedback: feedbackWithEvidence?.sourceEvidenceIds?.length, editor: evidenceNote, saved: customCase?.evidenceIds?.length }));
+  if (!Array.isArray(customCase?.evidenceIds) || customCase.evidenceIds.length === 0 || evidenceNote !== String(customCase.evidenceIds.length)) {
+    failures.push('lineage: a feedback-derived regression case did not keep the cited evidence ids');
+  }
+  await page.locator('[data-eval-run="rule"]').click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('corollary:eval-runs') ?? '[]').length === 1 && !document.querySelector('[data-eval-progress]'), null, { timeout: 30000 });
+  await page.waitForTimeout(200);
+  await page.goto(`${fileUrl}#/workbench`, { waitUntil: 'load' });
+  await page.waitForSelector('.wb-main');
+  await page.waitForTimeout(500);
+  await page.locator('[data-evidence-bag] > summary').click();
+  const linkedInsightId = customCase.evidenceIds[0];
+  const linkedDetails = page.locator(`.workspace-bag-details[data-lineage-id="${linkedInsightId}"]`);
+  await linkedDetails.locator('summary').click();
+  await page.waitForTimeout(120);
+  const regressionRef = linkedDetails.locator('.workspace-bag-ref.is-feedback').first();
+  const feedbackRefCount = await linkedDetails.locator('.workspace-bag-ref.is-feedback').count();
+  if (feedbackRefCount < 1) failures.push('lineage: the evidence bag does not link to the feedback-derived regression case');
+  await regressionRef.click();
+  await page.waitForSelector('[data-eval-page]', { timeout: 5000 });
+  await page.waitForTimeout(500);
+  const regressionFocus = await page.evaluate(() => ({
+    hash: location.hash,
+    active: document.activeElement?.id ?? '',
+  }));
+  if (regressionFocus.hash !== `#/eval?focus=eval-regression-${customCase.id}` || regressionFocus.active !== `eval-regression-${customCase.id}`) {
+    failures.push('lineage: clicking the regression reference did not focus the matching regression case');
+  }
+
+  // End-to-end workspace export -> clear -> import, with a fake key present to
+  // prove the credential scope is excluded and survives.
+  await page.evaluate(() => {
+    localStorage.setItem('corollary:agent-settings', JSON.stringify({
+      provider: 'zhipu', baseUrl: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash', apiKey: 'sk-qa-backup-secret',
+    }));
+  });
+  await page.locator('[data-workspace-backup] > summary').click();
+  const [backupDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('[data-workspace-backup-export]').click(),
+  ]);
+  const backupPath = await backupDownload.path();
+  const backupText = fs.readFileSync(backupPath, 'utf8');
+  const backup = JSON.parse(backupText);
+  const backupKeys = Object.keys(backup.data ?? {});
+  const backupCounts = {
+    evalRuns: backup.data?.evalRuns ? JSON.parse(backup.data.evalRuns).length : 0,
+    feedback: backup.data?.agentFeedback ? JSON.parse(backup.data.agentFeedback).length : 0,
+    customEvalCases: backup.data?.customEvalCases ? JSON.parse(backup.data.customEvalCases).length : 0,
+  };
+  console.log('workspace backup export', JSON.stringify({ name: backupDownload.suggestedFilename(), format: backup.format, keys: backupKeys, counts: backupCounts, hasApiKey: backupText.includes('sk-qa-backup-secret') }));
+  if (backup.format !== 'corollary-workspace-backup' || backup.version !== 1 ||
+      !backupKeys.includes('prdDraft') || !backupKeys.includes('prdForm') || !backupKeys.includes('evalRuns') ||
+      !backupKeys.includes('agentFeedback') || !backupKeys.includes('customEvalCases') ||
+      backupCounts.evalRuns !== 1 || backupCounts.feedback !== 1 || backupCounts.customEvalCases !== 1 ||
+      backupText.includes('sk-qa-backup-secret')) {
+    failures.push('workspace backup: export does not include the expected workspace data or leaked the agent settings');
+  }
+  await page.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.locator('[data-workspace-backup-clear]').click(),
+  ]);
+  await page.waitForSelector('[data-eval-page]', { timeout: 5000 });
+  await page.waitForTimeout(250);
+  const afterClear = await page.evaluate(() => ({
+    prd: localStorage.getItem('corollary:prd-draft'),
+    evalRuns: localStorage.getItem('corollary:eval-runs'),
+    feedback: localStorage.getItem('corollary:agent-feedback'),
+    custom: localStorage.getItem('corollary:eval-custom-cases'),
+    keyPreserved: JSON.parse(localStorage.getItem('corollary:agent-settings') ?? '{}').apiKey === 'sk-qa-backup-secret',
+  }));
+  console.log('workspace backup clear', JSON.stringify({ cleared: !afterClear.prd && !afterClear.evalRuns && !afterClear.feedback && !afterClear.custom, keyPreserved: afterClear.keyPreserved }));
+  if (afterClear.prd || afterClear.evalRuns || afterClear.feedback || afterClear.custom || !afterClear.keyPreserved) {
+    failures.push('workspace backup: clear did not remove exactly the workspace keys or touched the key settings');
+  }
+  await page.locator('[data-workspace-backup] > summary').click();
+  page.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.locator('[data-workspace-backup-file]').setInputFiles(backupPath),
+  ]);
+  await page.waitForSelector('[data-eval-page]', { timeout: 5000 });
+  await page.waitForTimeout(300);
+  const afterImport = await page.evaluate(() => ({
+    prd: Boolean(localStorage.getItem('corollary:prd-draft')),
+    evalRuns: JSON.parse(localStorage.getItem('corollary:eval-runs') ?? '[]').length,
+    feedback: JSON.parse(localStorage.getItem('corollary:agent-feedback') ?? '[]').length,
+    custom: JSON.parse(localStorage.getItem('corollary:eval-custom-cases') ?? '[]').length,
+    keyPreserved: JSON.parse(localStorage.getItem('corollary:agent-settings') ?? '{}').apiKey === 'sk-qa-backup-secret',
+  }));
+  console.log('workspace backup import', JSON.stringify(afterImport));
+  if (!afterImport.prd || afterImport.evalRuns !== 1 || afterImport.feedback !== 1 || afterImport.custom !== 1 || !afterImport.keyPreserved) {
+    failures.push('workspace backup: import did not restore the workspace data or overwrote the key settings');
+  }
+  await page.locator('[data-workspace-backup] > summary').click();
+  await page.locator('[data-workspace-backup-file]').setInputFiles({ name: 'bad-backup.json', mimeType: 'application/json', buffer: Buffer.from('{"nope":1}') });
+  await page.waitForTimeout(180);
+  const invalidMsg = await page.locator('[data-workspace-backup-error]').innerText();
+  console.log('workspace backup invalid', invalidMsg);
+  if (!invalidMsg.includes('不是有效的 Corollary 工作区备份')) failures.push('workspace backup: invalid files do not show a safe error');
+  await context.close();
 }
 
 console.log('external requests', external.length ? external : 'none');

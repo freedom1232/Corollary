@@ -916,6 +916,7 @@ export default function AgentDrawer({
                   <AgentTaskView
                     result={entry.result}
                     sourcePrompt={entry.sourcePrompt ?? ''}
+                    insights={[...ctx.analysis.insights, ...customInsights]}
                     lang={lang}
                     fallbackText={fallbackNote(entry.result, lang)}
                     proposalStates={proposalStates}

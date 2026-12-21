@@ -1,5 +1,7 @@
 # Corollary 视觉重建 · Phase 2 设计方向
 
+> 历史设计记录：本文件锁定的是 2026-12-20 的视觉方向；当前功能、路由、截图与术语以根目录 [README.md](../../README.md) 为准。
+
 > 项目：Corollary（React 19 + Vite，中英双语，证据优先的内容运营分析工作台）
 > 设计师：颜好看 · 日期：2026-12-20
 > 三轴刻度：Variance 3 / Motion 2 / Density 8

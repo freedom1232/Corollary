@@ -1,4 +1,6 @@
-# Corollary 六个路由 · 界面重做提示词
+# Corollary 早期界面提示词（历史记录）
+
+> 本文是 2026-12-20 的早期设计稿，当时为六个路由；当前产品已扩展为八个路由，并统一了「决策简报 / 简报协作」命名、项目工作流与 AI 质量闭环。当前功能、截图和操作说明以根目录 [README.md](../../README.md) 为准。
 
 > 配套文件：`design-direction.md`（方向）、`design-tokens.json` / `design-tokens.css`（唯一颜色与字体来源）。
 > 适用 scope：app screen。按 hallmark app screens 规则：主题只借调色板、字体、圆角、表面；不借布局、不借 hero、不借 section rhythm。

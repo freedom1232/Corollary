@@ -60,6 +60,27 @@ const workbench = await homePage.evaluate(() => ({
   findings: document.querySelectorAll('.insight').length,
   tabs: Array.from(document.querySelectorAll('[data-workspace-tab]')).map((node) => node.getAttribute('data-workspace-tab')),
 }));
+await homePage.locator('[data-evidence-bag] > summary').click();
+await homePage.locator('.workspace-bag-details').first().locator('summary').click();
+await homePage.waitForTimeout(100);
+const lineage = await homePage.evaluate(() => {
+  const detail = document.querySelector('.workspace-bag-details');
+  return {
+    id: detail?.getAttribute('data-lineage-id') ?? '',
+    refs: Array.from(detail?.querySelectorAll('.workspace-bag-ref') ?? []).map((node) => ({
+      kind: node.getAttribute('data-lineage-kind'),
+      href: node.getAttribute('href'),
+    })),
+    count: detail?.querySelector('[data-lineage-count]')?.getAttribute('data-lineage-count') ?? '',
+  };
+});
+await homePage.locator('[data-evidence-bag] > summary').click();
+await homePage.locator('[data-workspace-backup] > summary').click();
+await homePage.waitForTimeout(100);
+const backup = await homePage.evaluate(() => ({
+  buttons: Array.from(document.querySelectorAll('.workspace-backup-action')).map((node) => node.textContent?.replace(/\s+/g, ' ').trim()),
+  copy: document.querySelector('.workspace-backup-copy')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
+}));
 
 // 2. Fresh project context for report, guide, case study, PRD and AI quality.
 const pageContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'zh-CN' });
@@ -155,6 +176,10 @@ check(!workbench.prefaceItems || workbench.prefaceItems === 3, 'workbench: prefa
 check(workbench.preface.includes('你是负责内容增长复盘的业务负责人') && workbench.preface.includes('不替你拍板'), 'workbench: preface copy is missing');
 check(workbench.findings === 5, `workbench: expected 5 findings, got ${workbench.findings}`);
 check(workbench.tabs.join(',') === 'workbench,report,prd,eval', 'workbench: stage tabs are missing');
+check(lineage.id === 'trend' && lineage.refs.length >= 2 && lineage.count === String(lineage.refs.length), 'lineage: live evidence references are missing');
+check(lineage.refs.some((ref) => ref.kind === 'brief' && ref.href?.startsWith('#/report?focus=report-finding-')) && lineage.refs.some((ref) => ref.kind === 'eval'), 'lineage: live references lack brief/eval deep links');
+check(backup.buttons.length === 3 && backup.buttons.join(',') === '导出工作区,导入工作区,清空工作区', 'backup: live workspace backup actions are missing');
+check(backup.copy.includes('不包含 API Key') && backup.copy.includes('上传的 CSV'), 'backup: live copy does not state the excluded sensitive scope');
 check(report.current === '决策简报', `report: expected 决策简报 heading, got ${report.current}`);
 check(Boolean(report.paperTitle), 'report: the decision-brief paper did not render');
 check(guide.steps === 9 && guide.images >= 6, `guide: expected 9 steps and 6 images, got ${guide.steps}/${guide.images}`);
@@ -174,6 +199,8 @@ console.log(JSON.stringify({
   holding,
   transitionMs,
   workbench: { heading: workbench.heading, prefaceItems: workbench.prefaceItems, findings: workbench.findings, tabs: workbench.tabs },
+  lineage,
+  backup,
   report,
   guide,
   caseStudy,

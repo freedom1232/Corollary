@@ -18,6 +18,8 @@ export type AgentFeedbackEvent = {
   detail?: string;
   /** The user question or task instruction that produced the rated result. */
   sourcePrompt?: string;
+  /** Insight ids whose title or evidence value appeared in the rated result. */
+  sourceEvidenceIds?: string[];
   /** Negative ratings can be triaged from the AI quality lab. */
   reviewed?: boolean;
 };

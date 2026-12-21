@@ -7,6 +7,7 @@ import { copyPlainText } from '../lib/clipboard';
 import type { CustomInsight, InsightLike } from '../lib/customQuestions';
 import { agentProviders, askAgent, loadAgentSettings } from '../lib/agent';
 import { t, tx, useLanguage } from '../lib/i18n';
+import { useHashFocus } from '../lib/useHashFocus';
 import type { ToolContext } from '../lib/tools';
 import {
   buildPrdDraft,
@@ -84,6 +85,7 @@ const INPUT_FIELDS: { key: keyof PrdInputs; label: [string, string]; hint: [stri
 
 export default function PrdWorkspace({ analysis, ctx, adopted, customInsights }: PrdWorkspaceProps) {
   const { lang } = useLanguage();
+  useHashFocus();
   const allInsights = useMemo<InsightLike[]>(
     () => [...analysis.insights, ...customInsights],
     [analysis.insights, customInsights],
@@ -590,7 +592,7 @@ export default function PrdWorkspace({ analysis, ctx, adopted, customInsights }:
                   </div>
                 </header>
                 {draft.sections.map((section) => (
-                  <section className="prd-section" key={section.id} data-prd-section={section.id}>
+                  <section id={`prd-section-${section.id}`} tabIndex={-1} className="prd-section" key={section.id} data-prd-section={section.id}>
                     <h2>{section.title}</h2>
                     <textarea
                       className="prd-section-input"

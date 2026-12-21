@@ -100,6 +100,20 @@ async function shot(page, name) {
     evidence: document.querySelectorAll('.prd-evidence-option input:checked').length,
   }))));
   await shot(page, '05-ai-prd.png');
+
+  // The generated PRD gives the evidence-lineage panel real section targets.
+  await page.goto(`${base}/#/workbench`, { waitUntil: 'load' });
+  await page.waitForSelector('[data-wb-preface]');
+  await page.waitForTimeout(500);
+  await page.locator('[data-evidence-bag] > summary').click();
+  await page.locator('.workspace-bag-details').first().locator('summary').click();
+  await page.waitForTimeout(200);
+  await shot(page, '14-evidence-lineage.png');
+
+  await page.locator('[data-evidence-bag] > summary').click();
+  await page.locator('[data-workspace-backup] > summary').click();
+  await page.waitForTimeout(200);
+  await shot(page, '15-workspace-backup.png');
   await context.close();
 }
 

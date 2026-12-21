@@ -26,6 +26,7 @@ import {
   formatPp,
 } from '../lib/format';
 import { t, tx, useLanguage } from '../lib/i18n';
+import { useHashFocus } from '../lib/useHashFocus';
 import { reportGuide } from '../lib/guide';
 import { registerReportBridge } from '../lib/reportBridge';
 import '../styles/report.css';
@@ -98,6 +99,7 @@ export default function Report({
   customInsights,
 }: ReportProps) {
   const { lang } = useLanguage();
+  useHashFocus();
   const baseTitle = tx(reportCopy.title, lang);
   const baseStandfirst = tx(reportCopy.standfirst, lang);
   const savedManual = useRef<SavedManualDraft | null>(readSavedManualDraft()).current;
@@ -608,6 +610,8 @@ export default function Report({
                       </header>
                     )}
                     <section
+                      id={`report-finding-${insight.id}`}
+                      tabIndex={-1}
                       className={`paper-finding${index === 0 ? ' paper-finding--lead' : ''}`}
                       data-lead={index === 0 ? 'true' : undefined}
                     >

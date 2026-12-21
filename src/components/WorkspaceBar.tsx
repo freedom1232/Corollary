@@ -1,8 +1,9 @@
 import type { Analysis } from '../lib/analysis';
 import type { InsightLike } from '../lib/customQuestions';
-import { loadEvalRuns } from '../lib/eval-lab';
+import { loadCustomEvalCases, loadEvalRuns } from '../lib/eval-lab';
 import { t, tx, type Lang } from '../lib/i18n';
 import { loadPrdDraft, loadPrdForm } from '../lib/prd';
+import WorkspaceBackup from './WorkspaceBackup';
 import '../styles/workspace-bar.css';
 
 export type WorkspaceStage = 'workbench' | 'report' | 'prd' | 'eval';
@@ -37,7 +38,9 @@ export default function WorkspaceBar({
 }: WorkspaceBarProps) {
   const selected = allInsights.filter((insight) => adopted.has(insight.id));
   const latestRun = loadEvalRuns()[0];
-  const draftReady = prdDraftReady ?? Boolean(loadPrdDraft());
+  const prdDraft = loadPrdDraft();
+  const customCases = loadCustomEvalCases();
+  const draftReady = prdDraftReady ?? Boolean(prdDraft);
   const prdIds = new Set(prdEvidenceIds ?? loadPrdForm()?.evidenceIds ?? []);
   const labels: Record<WorkspaceStage, string> = {
     workbench: t(lang, 'Findings', '发现'),
@@ -137,15 +140,93 @@ export default function WorkspaceBar({
             </p>
           ) : (
             <ul className="workspace-bag-list">
-              {selected.map((insight) => (
-                <li key={insight.id}>
-                  <span className="workspace-bag-type">{tx(insight.typeLabel, lang)}</span>
-                  <span className="workspace-bag-title">{tx(insight.title, lang)}</span>
-                  {prdIds.has(insight.id) && (
-                    <em title={t(lang, 'Referenced by the PRD', '已被 PRD 引用')}>PRD</em>
-                  )}
-                </li>
-              ))}
+              {selected.map((insight, index) => {
+                const titles = [insight.title.en, insight.title.zh].filter(Boolean);
+                const prdSections =
+                  prdDraft?.sections.filter((section) =>
+                    titles.some((title) => section.body.includes(title)),
+                  ) ?? [];
+                const prdSelected = prdIds.has(insight.id) || prdSections.length > 0;
+                const customRefs = customCases.filter((item) => {
+                  if (item.evidenceIds?.includes(insight.id)) return true;
+                  const haystack = [
+                    item.title,
+                    item.prompt,
+                    item.sourceDetail ?? '',
+                    ...(item.mustContain ?? []),
+                  ].join(' ');
+                  return titles.some((title) => title.length >= 4 && haystack.includes(title));
+                });
+                const refs: { href: string; label: string; kind: string }[] = [
+                  {
+                    href: `#/report?focus=${encodeURIComponent(`report-finding-${insight.id}`)}`,
+                    label: t(
+                      lang,
+                      `Decision brief · section ${String(index + 1).padStart(2, '0')} · ${tx(insight.typeLabel, lang)}`,
+                      `决策简报 · 第 ${String(index + 1).padStart(2, '0')} 节 · ${tx(insight.typeLabel, lang)}`,
+                    ),
+                    kind: 'brief',
+                  },
+                ];
+                if (prdSections.length > 0) {
+                  for (const section of prdSections) {
+                    refs.push({
+                      href: `#/prd?focus=${encodeURIComponent(`prd-section-${section.id}`)}`,
+                      label: `PRD · ${section.title}`,
+                      kind: 'prd',
+                    });
+                  }
+                } else if (prdSelected) {
+                  refs.push({
+                    href: '#/prd',
+                    label: t(lang, 'PRD · evidence selected, not yet written into a section', 'PRD · 已选证据，尚未写入正文'),
+                    kind: 'prd',
+                  });
+                }
+                if (analysis.meta.source === 'sample') {
+                  refs.push({
+                    href: '#/eval',
+                    label: t(lang, 'AI quality · 8 golden tasks use this sample', 'AI 质量 · 8 个黄金任务使用这份样本'),
+                    kind: 'eval',
+                  });
+                }
+                for (const item of customRefs) {
+                  refs.push({
+                    href: `#/eval?focus=${encodeURIComponent(`eval-regression-${item.id}`)}`,
+                    label: `${t(lang, 'Regression', '差评回归')} · ${item.title}`,
+                    kind: 'feedback',
+                  });
+                }
+                return (
+                  <li key={insight.id} className="workspace-bag-item">
+                    <details className="workspace-bag-details" data-lineage-id={insight.id}>
+                      <summary>
+                        <span className="workspace-bag-type">{tx(insight.typeLabel, lang)}</span>
+                        <span className="workspace-bag-title">{tx(insight.title, lang)}</span>
+                        {prdSelected && (
+                          <em title={t(lang, 'Referenced by the PRD', '已被 PRD 引用')}>PRD</em>
+                        )}
+                        <span className="workspace-bag-refcount" data-lineage-count={refs.length}>
+                          {t(lang, `${refs.length} refs`, `${refs.length} 处引用`)}
+                        </span>
+                      </summary>
+                      <div className="workspace-bag-lineage">
+                        {refs.map((ref) => (
+                          <a
+                            key={`${ref.kind}:${ref.href}:${ref.label}`}
+                            className={`workspace-bag-ref is-${ref.kind}`}
+                            href={ref.href}
+                            data-lineage-kind={ref.kind}
+                          >
+                            {ref.label}
+                            <span aria-hidden="true">→</span>
+                          </a>
+                        ))}
+                      </div>
+                    </details>
+                  </li>
+                );
+              })}
             </ul>
           )}
           <a href="#/workbench" className="workspace-bag-link">
@@ -153,6 +234,8 @@ export default function WorkspaceBar({
           </a>
         </div>
       </details>
+
+      <WorkspaceBackup lang={lang} />
     </nav>
   );
 }

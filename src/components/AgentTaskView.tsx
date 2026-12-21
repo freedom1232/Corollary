@@ -4,7 +4,8 @@ import {
   recordAgentFeedback,
   type AgentFeedbackRating,
 } from '../lib/agentFeedback';
-import { t, type Lang } from '../lib/i18n';
+import { t, tx, type Lang } from '../lib/i18n';
+import type { InsightLike } from '../lib/customQuestions';
 import {
   agentModeLabel,
   taskToneLabel,
@@ -200,6 +201,7 @@ export default function AgentTaskView({
   onOpenQuality,
   onFeedbackRecorded,
   sourcePrompt,
+  insights,
 }: {
   result: AgentTaskResult;
   lang: Lang;
@@ -212,6 +214,7 @@ export default function AgentTaskView({
   onOpenQuality: () => void;
   onFeedbackRecorded: () => void;
   sourcePrompt?: string;
+  insights?: InsightLike[];
 }) {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
   const [rating, setRating] = useState<AgentFeedbackRating | null>(null);
@@ -236,6 +239,17 @@ export default function AgentTaskView({
   };
   const rateResult = (value: AgentFeedbackRating) => {
     setRating(value);
+    const resultText = taskAsText(result, lang);
+    const citedInsightIds = (insights ?? [])
+      .filter((insight) => {
+        const terms = [
+          insight.title.en,
+          insight.title.zh,
+          ...insight.evidence.flatMap((item) => [item.value.en, item.value.zh]),
+        ].filter(Boolean);
+        return terms.some((term) => term.length >= 2 && resultText.includes(term));
+      })
+      .map((insight) => insight.id);
     recordAgentFeedback({
       kind: 'rating',
       mode: result.mode,
@@ -243,6 +257,7 @@ export default function AgentTaskView({
       rating: value,
       detail: taskAsText(result, lang).replace(/\s+/g, ' ').slice(0, 180),
       sourcePrompt: sourcePrompt?.trim() || undefined,
+      sourceEvidenceIds: citedInsightIds.length ? citedInsightIds : undefined,
     });
     onFeedbackRecorded();
   };

@@ -165,6 +165,7 @@ export type EvalCustomCase = {
   sourceFeedbackId: string;
   sourceRating?: string;
   sourceDetail?: string;
+  evidenceIds?: string[];
   createdAt: string;
   enabled: boolean;
 };
@@ -210,6 +211,7 @@ function cleanCustomCase(value: unknown): EvalCustomCase | null {
     sourceFeedbackId: raw.sourceFeedbackId,
     sourceRating: typeof raw.sourceRating === 'string' ? raw.sourceRating : undefined,
     sourceDetail: typeof raw.sourceDetail === 'string' ? raw.sourceDetail : undefined,
+    evidenceIds: stringList(raw.evidenceIds),
     createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString(),
     enabled: raw.enabled !== false,
   };

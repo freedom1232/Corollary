@@ -36,3 +36,8 @@
 - 线上真实模型调用依赖访客自己在浏览器设置里填写 Key；不提供共享 Key、不代管额度。
 - 本次没有重新跑完整线上模型 8 题（真实 7/8→8/8 记录来自 2026-12-21 的 Edge 运行，完整 JSON 在 docs/eval/），线上只做一次极小的桥接连通性验证。
 - 若需回滚，可在 Cloudflare 控制台/`wrangler rollback` 选择之前的部署版本。
+
+## 2026-12-22 后续发布
+
+- 新增工作区备份/恢复与证据引用后再次执行 `pnpm deploy:cloudflare`，成功返回 Version ID `a9a7d18c-1b66-4ec4-bce7-cba77a7aa46c`（当前 100% 流量）；`wrangler deployments list` 已确认该版本为最新部署。
+- 本轮本地完整 QA 通过（71 requests / `failures none`），但部署机后续网络对 workers.dev 的 DNS 返回污染地址、HTTPS 被重置，无法在该环境重跑浏览器 live check；上一版 `cbc...` 的 live check 曾全绿。部署成功证据为 Wrangler 上传成功与当前 Version ID，而非本轮 live check。
