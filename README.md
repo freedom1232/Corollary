@@ -27,6 +27,82 @@
 | `#/eval` AI 质量 | 内置黄金任务集：规则基线/模型评测、工具与结构指标、逐题详情、本地用户反馈、红队检查 |
 | `#/prd` AI 功能 PRD | 从已选发现生成可编辑、可导出、可追溯的 AI 功能 PRD；可选模型审阅，逐条应用/撤销 |
 
+## 页面截图
+
+> 以下截图来自 v0.4.0 构建（中文界面，桌面 1440×1000，移动端 390×844）。线上可直接体验：<https://corollary.mingxi-corollary.workers.dev/>。截图由 `scripts/shoot-readme.mjs` 生成，均可点开查看原图。
+
+### 首页 `#/`
+
+从证据到 AI 功能的一条工作流；三个入口用样例开始、查看预填决策简报或上传数据。
+
+![首页：从证据到 AI 功能，一条工作流做完](docs/screenshots/01-home.png)
+
+### 配置分析 `#/configure`
+
+四步配置：对比时间 → 分析问题 → 证据 → 报告样式；右侧实时预览行数、窗口与分析范围。
+
+![配置分析：选择对比时间，右侧实时预览](docs/screenshots/02-configure.png)
+
+### 工作台 / 发现 `#/workbench`
+
+前提提要说明此刻背景、你的角色与任务、网站能做什么；下面是共享工作流栏、证据袋、KPI 与五条候选发现。
+
+![工作台：前提提要、工作流栏、KPI 与发现](docs/screenshots/03-workbench.png)
+
+### 决策简报 `#/report`
+
+只包含已选发现的可编辑决策简报；支持复制周会摘要、编辑、导出 Markdown、打印，以及助手提案的应用/撤销。
+
+![决策简报：可编辑的决策简报与工具栏](docs/screenshots/04-decision-brief.png)
+
+### AI 功能 PRD `#/prd`
+
+从已选证据生成 10 个章节的可编辑 AI 功能 PRD；缺失内容保持“待确认”；支持复制、导出、打印与可选模型审阅。
+
+![AI 功能 PRD：选择证据、填写输入并生成草稿](docs/screenshots/05-ai-prd.png)
+
+### AI 质量 `#/eval`
+
+规则/模型双通道评测；图中载入了 2026-12-21 真实智谱 GLM-4-Flash 的两轮导出记录：**保留原始 7/8 失败** 与 **修正后复测 8/8**。下方还有人工确认的差评回归用例、反馈与红队检查。
+
+![AI 质量：真实模型 8/8 复测与保留的 7/8 历史](docs/screenshots/06-ai-quality.png)
+
+### 助手内嵌 AI 质量与差评回流
+
+助手抽屉顶部的质量状态条显示规则/模型结果与待复核差评；给结果点「证据不足 / 不具体 / 不相关」后，可跳转 AI 质量页复核。
+
+![助手：质量状态条、结果评分与去 AI 质量复核入口](docs/screenshots/07-assistant-quality.png)
+
+### 差评 → 可执行回归用例
+
+人工确认预期：期望工具、必须包含的事实、卡片数量、verdict 与报告的改动类型；没有任何预期时禁止保存。
+
+![差评转回归：人工确认预期编辑器](docs/screenshots/08-regression-editor.png)
+
+已保存的回归用例：带来源差评、可启停/删除/导出，并在下一轮评测中自动重跑。
+
+![回归用例列表：已转回归并关联原差评](docs/screenshots/09-regression-list.png)
+
+### 使用指南 `#/guide`
+
+完整 9 步指南，覆盖从设置、发现、决策简报到 AI 功能 PRD 与 AI 质量。
+
+![使用指南：9 步流程与带标注界面](docs/screenshots/10-guide.png)
+
+### 产品案例 `#/case-study`
+
+从目标用户、问题、取舍到真实评测记录与限制说明的产品案例。
+
+![产品案例：从周报到 AI 产品工作流](docs/screenshots/11-case-study.png)
+
+### 移动端
+
+390 手机宽度下首页与工作台前提提要完整显示，无横向溢出。
+
+![移动端首页](docs/screenshots/12-mobile-home.png)
+
+![移动端工作台前提提要](docs/screenshots/13-mobile-workbench.png)
+
 ## 设计
 
 - **macOS 浅色水玻璃**：暖白画布 + 环境色场（青柠 / 暖沙 / 森林绿径向色晕、28px 点阵、三枚缓慢漂移的色球）；玻璃面板用 `backdrop-filter` + 1px 折光细边；关键读数落在深态黑锚点上，只有顶部 1px 微光边，不发光。
@@ -148,6 +224,7 @@ pnpm preview      # Vite preview + /zhipu-api 同源代理
 pnpm preview:local # http://127.0.0.1:8788 本机预览 + 智谱同源桥接
 pnpm deploy:cloudflare # tsc + build + wrangler deploy（需要 Cloudflare 登录）
 pnpm check:live        # 对线上 workers.dev 地址跑 Playwright 回归
+node scripts/shoot-readme.mjs # 重新生成 docs/screenshots/ 的 README 截图（先启动 preview:local）
 ```
 
 ## 验证
