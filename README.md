@@ -10,6 +10,8 @@
 - 旧版 v0.3.0（保留对照）：<https://corollary-mingxi-v02.app.workbuddy.host/?sharecode=NA6RIQYXZ3>
 - 上一版 v0.1.0（保留对照）：<https://corollary-mingxi.app.workbuddy.host/?sharecode=6RENE2CMAE>
 
+**源码仓库**：<https://github.com/freedom1232/Corollary>
+
 > 产品研究原型，内置合成样本。全部分析在浏览器内完成，不依赖账号；默认不发任何外部请求。可选接入 OpenAI 兼容模型：Key 只保存在本机浏览器；智谱 GLM-4-Flash 通过同源桥接调用（本地 `preview:local` / Vite 代理，线上由 Cloudflare Worker 的 `/zhipu-api/*` 转发；智谱直连会被 CORS 拦截），Key 不会出现在仓库、Worker 日志或代理存储中。无 Key、离线或调用失败时自动回退本地规则模式。上传的 CSV 只留在本机浏览器。
 
 ## 它是什么

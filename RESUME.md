@@ -3,6 +3,7 @@
 **2026.12｜个人项目**
 
 线上体验：<https://corollary.mingxi-corollary.workers.dev/>
+源码仓库：<https://github.com/freedom1232/Corollary>
 
 > 面向内容复盘场景的 AI 产品工作台：把“发现 → 决策简报 → AI 功能 PRD → AI 质量”串成可执行闭环。
 
