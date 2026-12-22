@@ -1,17 +1,17 @@
-# Corollary 视觉重建 · Phase 2 设计方向
+# 有据 Agent 视觉重建 · Phase 2 设计方向
 
 > 历史设计记录：本文件锁定的是 2026-12-20 的视觉方向；当前功能、路由、截图与术语以根目录 [README.md](../../README.md) 为准。
 
-> 项目：Corollary（React 19 + Vite，中英双语，证据优先的内容运营分析工作台）
+> 项目：有据 Agent（React 19 + Vite，中英双语，证据优先的内容运营分析工作台）
 > 设计师：颜好看 · 日期：2026-12-20
 > 三轴刻度：Variance 3 / Motion 2 / Density 8
 > 本文件锁定方向。裁定后不再改方向。
 
 ## 1. 产品一句话
 
-Corollary 把内容运营周报里的每个结论，绑定到一条可以复查的原始读数：先问哪几周在变，再问变化来自哪里，最后只把核对过的发现写进报告。
+有据 Agent 把内容运营周报里的每个结论，绑定到一条可以复查的原始读数：先问哪几周在变，再问变化来自哪里，最后只把核对过的发现写进报告。
 
-英文一句话：Corollary turns a weekly content review into findings you can audit — every claim carries its reading, its source and its time.
+英文一句话：有据 Agent turns a weekly content review into findings you can audit — every claim carries its reading, its source and its time.
 
 ## 2. 角色词（禁止 clean / modern / premium）
 
@@ -38,8 +38,8 @@ calm · exact · accountable · legible · instrumented
 命令：
 
 ```
-python "C:/Users/free/.workbuddy/skills/ui-ux-pro-max/scripts/search.py" "data analytics workspace evidence review content operations tool" --design-system --tokens dtcg -p "Corollary"
-python "C:/Users/free/.workbuddy/skills/ui-ux-pro-max/scripts/search.py" "data analytics workspace evidence review content operations tool" --design-system -f markdown -p "Corollary"
+python "C:/Users/free/.workbuddy/skills/ui-ux-pro-max/scripts/search.py" "data analytics workspace evidence review content operations tool" --design-system --tokens dtcg -p "有据 Agent"
+python "C:/Users/free/.workbuddy/skills/ui-ux-pro-max/scripts/search.py" "data analytics workspace evidence review content operations tool" --design-system -f markdown -p "有据 Agent"
 ```
 
 返回：

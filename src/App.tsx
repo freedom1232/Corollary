@@ -300,19 +300,19 @@ function AppRouter({ initialSession }: { initialSession: SavedSession | null }) 
   useEffect(() => {
     const titles: Record<Route, { en: string; zh: string }> = {
       home: {
-        en: 'Corollary — Every conclusion has a receipt.',
-        zh: '明析 Corollary — 每个结论，都有据可查。',
+        en: 'Youju Agent — Every conclusion has a receipt.',
+        zh: '有据 Agent — 每个结论，都有据可查。',
       },
       configure: {
-        en: 'Corollary — Set up the analysis',
-        zh: '明析 Corollary — 配置分析',
+        en: 'Youju Agent — Set up the analysis',
+        zh: '有据 Agent — 配置分析',
       },
-      workbench: { en: 'Corollary — Workbench', zh: '明析 Corollary — 工作台' },
-      report: { en: 'Corollary — Decision brief', zh: '明析 Corollary — 决策简报' },
-      guide: { en: 'Corollary — How to use', zh: '明析 Corollary — 使用指南' },
-      'case-study': { en: 'Corollary — Product case', zh: '明析 Corollary — 产品案例' },
-      eval: { en: 'Corollary — AI evaluation', zh: '明析 Corollary — AI 评测' },
-      prd: { en: 'Corollary — AI feature PRD', zh: '明析 Corollary — AI 功能 PRD' },
+      workbench: { en: 'Youju Agent — Workbench', zh: '有据 Agent — 工作台' },
+      report: { en: 'Youju Agent — Decision brief', zh: '有据 Agent — 决策简报' },
+      guide: { en: 'Youju Agent — How to use', zh: '有据 Agent — 使用指南' },
+      'case-study': { en: 'Youju Agent — Product case', zh: '有据 Agent — 产品案例' },
+      eval: { en: 'Youju Agent — AI evaluation', zh: '有据 Agent — AI 评测' },
+      prd: { en: 'Youju Agent — AI feature PRD', zh: '有据 Agent — AI 功能 PRD' },
     };
     document.title = titles[route][lang];
   }, [route, lang]);

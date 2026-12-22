@@ -1,5 +1,5 @@
 // Adapted from DavidHDev/react-bits · BlurText (MIT + Commons Clause)
-// 改动（Corollary · 0.3.0）：移除 motion/react，改为 CSS keyframes + IntersectionObserver 驱动；
+// 改动（Youju Agent · 0.3.0）：移除 motion/react，改为 CSS keyframes + IntersectionObserver 驱动；
 // 只保留 blur / zoom 两种效果与 view / load 两种触发；时长、缓动走设计 Token；
 // 不再渲染 sr-only 文本副本（根元素写 aria-label），片段保留原始空格，textContent 与原文逐字符一致；
 // prefers-reduced-motion 与打印直接渲染静态终态（无模糊、无位移、无透明度变化）。

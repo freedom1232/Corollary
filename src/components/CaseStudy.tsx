@@ -172,8 +172,8 @@ export default function CaseStudy() {
           <p className="guide-lede">
             {t(
               lang,
-              'This is the product case behind Corollary: a working analysis prototype for content operations that grows into one AI product workflow. Evidence moves through a decision brief, an AI feature PRD and an AI quality loop; the quality results then feed the next round of findings.',
-              '这是明析 Corollary 的产品案例：一个面向内容运营者的分析原型，也是一条完整的 AI 产品工作流。证据从发现流向决策简报、AI 功能 PRD 和 AI 质量；质量结果再回到下一轮发现。',
+              'This is the product case behind Youju Agent: a working analysis prototype for content operations that grows into one AI product workflow. Evidence moves through a decision brief, an AI feature PRD and an AI quality loop; the quality results then feed the next round of findings.',
+              '这是有据 Agent 的产品案例：一个面向内容运营者的分析原型，也是一条完整的 AI 产品工作流。证据从发现流向决策简报、AI 功能 PRD 和 AI 质量；质量结果再回到下一轮发现。',
             )}
           </p>
         </section>

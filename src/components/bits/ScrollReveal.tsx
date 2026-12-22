@@ -1,5 +1,5 @@
 // Adapted from DavidHDev/react-bits · ScrollReveal (MIT + Commons Clause)
-// 改动（Corollary · 0.3.0）：保留 gsap + ScrollTrigger 编排（去掉 gsap.matchMedia 包装，改为按
+// 改动（Youju Agent · 0.3.0）：保留 gsap + ScrollTrigger 编排（去掉 gsap.matchMedia 包装，改为按
 // prefers-reduced-motion 直接渲染静态文本）；只移植 rise / fade 两种效果与 enter 模式，
 // 去掉 flip / scale / scrub 与 rotation；highlightColor 不再使用硬编码颜色，
 // 改为读取设计 Token（传入 CSS 变量名即可）；拆分片段保留原始空白，textContent 与原文一致；

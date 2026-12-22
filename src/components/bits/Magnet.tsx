@@ -1,5 +1,5 @@
 // Adapted from DavidHDev/react-bits · Magnet (MIT + Commons Clause)
-// 改动（Corollary · 0.3.0）：去掉全局 registry / 多元素仲裁与弹簧物理（改为 dt 无关的指数插值），
+// 改动（Youju Agent · 0.3.0）：去掉全局 registry / 多元素仲裁与弹簧物理（改为 dt 无关的指数插值），
 // 只保留「指针进入 padding 磁场 → 内层 translate3d 向指针偏移，上限 maxOffset」；
 // disabled、prefers-reduced-motion 或 (pointer: coarse) 时不挂任何监听、不写 transform；
 // 外层 wrapper 不加 tabIndex、不接管 pointer-events，键盘焦点顺序与点击命中完全沿用子元素。

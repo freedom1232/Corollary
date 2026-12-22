@@ -5064,7 +5064,7 @@ for (const [label, width, height] of [
   await page.waitForTimeout(180);
   const invalidMsg = await page.locator('[data-workspace-backup-error]').innerText();
   console.log('workspace backup invalid', invalidMsg);
-  if (!invalidMsg.includes('不是有效的 Corollary 工作区备份')) failures.push('workspace backup: invalid files do not show a safe error');
+  if (!invalidMsg.includes('不是有效的有据 Agent 工作区备份')) failures.push('workspace backup: invalid files do not show a safe error');
   await context.close();
 }
 

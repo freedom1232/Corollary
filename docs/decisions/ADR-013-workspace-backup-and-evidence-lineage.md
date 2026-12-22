@@ -47,6 +47,6 @@
 ## Verification
 
 - QA 第 28 段覆盖：base lineage（brief + golden eval）、brief focus 精确 id、PRD section focus、评分 sourceEvidenceIds、回归 evidenceIds、evidence bag 到回归用例 focus、备份导出数据键与计数、无 mock API Key、清空后仅工作区键消失且 key 保留、导入恢复、非法备份错误且不改数据。
-- 2026-12-22：完整 QA 通过（71 requests / `failures none`）；重新部署 Cloudflare 成功，当前 Version ID `a9a7d18c-1b66-4ec4-bce7-cba77a7aa46c`（由 `wrangler deployments list` 确认 100% 流量）；重新打包 v0.4.0、推送 GitHub，并同步更新桌面简历的明析项目经历。
+- 2026-12-22：完整 QA 通过（71 requests / `failures none`）；重新部署 Cloudflare 成功，当前 Version ID `a9a7d18c-1b66-4ec4-bce7-cba77a7aa46c`（由 `wrangler deployments list` 确认 100% 流量）；重新打包 v0.4.0、推送 GitHub，并更新桌面简历中的项目经历。
 - 本轮 live browser check 未能在部署机重跑：后续环境 DNS 对 workers.dev 返回污染地址，HTTPS 连接被重置；上一版 `cbc...` 曾通过 live check。本结论不把未执行的线上浏览器回归写成已通过。
 - 边界：`evidenceIds` 由标题/证据文字启发式匹配，不等于领域级引用溯源；自定义回归仍在内置黄金样本上重跑；`reportManualDraft` 可能因无手动编辑而缺席备份。备份不包含上传 CSV 与模型 Key。

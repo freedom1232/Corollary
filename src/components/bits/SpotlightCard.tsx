@@ -1,5 +1,5 @@
 // Adapted from DavidHDev/react-bits · SpotlightCard (MIT + Commons Clause)
-// 改动（Corollary · 0.3.0）：删去 JS hex 调色板（THEMES）与噪点颗粒（grain 不渲染，grain={0}）；
+// 改动（Youju Agent · 0.3.0）：删去 JS hex 调色板（THEMES）与噪点颗粒（grain 不渲染，grain={0}）；
 // 颜色全部改为消费调用方传入的设计 Token（如 var(--color-accent-base)），
 // 表面 / 边框 / 阴影 / 圆角通过 --spotlight-card-* 变量由调用方样式覆盖；
 // 指针追踪用 rAF 插值，prefers-reduced-motion / (pointer: coarse) / ambient=false 时不挂任何监听；

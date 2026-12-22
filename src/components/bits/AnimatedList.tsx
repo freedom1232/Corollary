@@ -1,5 +1,5 @@
 // Adapted from DavidHDev/react-bits · AnimatedList (MIT + Commons Clause)
-// 改动（Corollary · 0.3.0）：删去 @hugeicons/* 图标集与内置 demo entries，列表内容完全由
+// 改动（Youju Agent · 0.3.0）：删去 @hugeicons/* 图标集与内置 demo entries，列表内容完全由
 // renderItem 提供（工作台沿用现有 InsightEntry）；去掉 listbox 选中态、选中环、键盘方向键导航、
 // 指针选中、滚动渐隐与独立滚动容器（工作台列表跟页面一起滚，不抢滚动/吸顶）；
 // 去掉 JS THEMES 调色板与卡片底色，只保留入场引擎：IntersectionObserver 入场 + 逐项错位 +

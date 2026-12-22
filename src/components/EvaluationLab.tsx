@@ -268,7 +268,7 @@ export default function EvaluationLab({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'corollary-agent-feedback.json';
+    link.download = 'youju-agent-feedback.json';
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -282,7 +282,7 @@ export default function EvaluationLab({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `corollary-eval-${activeRun.channel}-${activeRun.at.slice(0, 19).replace(/[:T]/g, '-')}.json`;
+    link.download = `youju-agent-eval-${activeRun.channel}-${activeRun.at.slice(0, 19).replace(/[:T]/g, '-')}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -295,7 +295,7 @@ export default function EvaluationLab({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'corollary-eval-regressions.json';
+    link.download = 'youju-agent-eval-regressions.json';
     document.body.appendChild(link);
     link.click();
     link.remove();

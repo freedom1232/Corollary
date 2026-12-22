@@ -1,5 +1,5 @@
 // Adapted from DavidHDev/react-bits · GlassSurface (MIT + Commons Clause)
-// 改动（Corollary · 0.3.0）：只移植 SVG 折射引擎（renderer 固定为 svg；webgl 与 mirror 两套引擎、
+// 改动（Youju Agent · 0.3.0）：只移植 SVG 折射引擎（renderer 固定为 svg；webgl 与 mirror 两套引擎、
 // 页面样式镜像（MutationObserver）、形状描摹（shape 图片）全部未移植，displace 参数仅为对齐原 API 保留）；
 // 折射贴图由内联 data-URI SVG 按实测尺寸现场生成，不发任何外部请求（原实现的字体/图片外链均无）；
 // 颜色 / 边框 / 阴影 / 圆角走设计 Token（替换原 light-dark()/rgba 配色，映射里的红/蓝/黑为

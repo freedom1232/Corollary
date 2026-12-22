@@ -1,5 +1,5 @@
 // Adapted from DavidHDev/react-bits · CountUp (MIT + Commons Clause)
-// 改动（Corollary · 0.3.0）：移除 motion/react，用 requestAnimationFrame + 缓动 + IntersectionObserver
+// 改动（Youju Agent · 0.3.0）：移除 motion/react，用 requestAnimationFrame + 缓动 + IntersectionObserver
 // 重写 count 模式（原 roll 数字轮模式未移植）；格式化支持 prefix / suffix / decimals / separator；
 // 结束时写 data-countup-done="true"，并把终值写入 aria-label（内层动画文本 aria-hidden）；
 // 时长上限 1.1s；prefers-reduced-motion 直接渲染终值；不含任何颜色值，字号/字距由调用方 Token 样式决定。

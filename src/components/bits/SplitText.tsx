@@ -1,5 +1,5 @@
 // Adapted from DavidHDev/react-bits · SplitText (MIT + Commons Clause)
-// 改动（Corollary · 0.3.0）：保留 gsap + gsap/SplitText + gsap/ScrollTrigger 编排，去掉 @gsap/react
+// 改动（Youju Agent · 0.3.0）：保留 gsap + gsap/SplitText + gsap/ScrollTrigger 编排，去掉 @gsap/react
 // （改用 useLayoutEffect + gsap.context 清理）；只保留 rise / fade / blur 三种效果与 view / load 触发；
 // 去掉 loop、hoverEffect、accentColor、mask 与逐字弹性位移；根元素不隐藏（首屏即可见、可打印），
 // prefers-reduced-motion 与打印直接是静态标题；卸载 / 文案变化时 revert 还原原始文本。

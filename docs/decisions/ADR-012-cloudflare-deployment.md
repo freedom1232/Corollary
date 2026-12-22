@@ -41,3 +41,4 @@
 
 - 新增工作区备份/恢复与证据引用后再次执行 `pnpm deploy:cloudflare`，成功返回 Version ID `a9a7d18c-1b66-4ec4-bce7-cba77a7aa46c`（当前 100% 流量）；`wrangler deployments list` 已确认该版本为最新部署。
 - 本轮本地完整 QA 通过（71 requests / `failures none`），但部署机后续网络对 workers.dev 的 DNS 返回污染地址、HTTPS 被重置，无法在该环境重跑浏览器 live check；上一版 `cbc...` 的 live check 曾全绿。部署成功证据为 Wrangler 上传成功与当前 Version ID，而非本轮 live check。
+- 2026-12-22 品牌更名「有据 Agent」后再次发布，成功返回 Version ID `196110d6-50ea-4241-99da-97a83a2be3a3`；本地构建与完整 QA 通过。线上域名、Worker 名和 API 路径继续沿用 `corollary`。

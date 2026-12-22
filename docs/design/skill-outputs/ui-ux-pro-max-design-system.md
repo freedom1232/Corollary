@@ -1,4 +1,4 @@
-## Design System: Corollary
+## Design System: 有据 Agent
 
 ### Pattern
 - **Name:** App Shell (Sidebar + Filterable Data Table + Detail Panel)

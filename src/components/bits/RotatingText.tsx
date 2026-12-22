@@ -1,5 +1,5 @@
 // Adapted from DavidHDev/react-bits · RotatingText (MIT + Commons Clause)
-// 改动（Corollary · 0.3.0）：移除 motion/react（AnimatePresence / useMotionValue），
+// 改动（Youju Agent · 0.3.0）：移除 motion/react（AnimatePresence / useMotionValue），
 // 改为 CSS keyframes 入场 + setInterval 轮播；去掉 flip / blur / scale / drop 与逐字错位，
 // 只保留整句向上滑入；高亮底色改用 Token（--color-accent-soft / --color-accent-ink），
 // 去掉原实现的默认紫色与亮度自算对比色；prefers-reduced-motion 只渲染第一条且不启动轮播。

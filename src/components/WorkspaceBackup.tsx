@@ -20,7 +20,7 @@ export default function WorkspaceBackup({ lang }: { lang: Lang }) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `corollary-workspace-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `youju-agent-workspace-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -45,7 +45,7 @@ export default function WorkspaceBackup({ lang }: { lang: Lang }) {
       setNote(t(lang, 'Imported. Reloading…', '已导入，正在重新载入…'));
       window.location.reload();
     } catch {
-      setError(t(lang, 'That file is not a valid Corollary workspace backup. Nothing was changed.', '这个文件不是有效的 Corollary 工作区备份，当前数据没有被修改。'));
+      setError(t(lang, 'That file is not a valid Youju Agent workspace backup. Nothing was changed.', '这个文件不是有效的有据 Agent 工作区备份，当前数据没有被修改。'));
     }
   };
 

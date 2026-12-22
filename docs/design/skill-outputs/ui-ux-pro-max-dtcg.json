@@ -1,6 +1,6 @@
 {
   "$schema": "https://design-tokens.org/schema.json",
-  "$description": "Design tokens for Corollary (light mode).",
+  "$description": "Design tokens for 有据 Agent (light mode).",
   "color": {
     "primary": {
       "$value": "#1E40AF",

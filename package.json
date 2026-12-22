@@ -2,7 +2,7 @@
   "name": "corollary",
   "version": "0.4.0",
   "private": true,
-  "description": "Corollary / 明析 — an evidence-first AI product workflow: findings, decision brief, AI feature PRD and AI quality.",
+  "description": "有据 Agent — an evidence-first AI product workflow: findings, decision brief, AI feature PRD and AI quality.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -1,6 +1,6 @@
 # Changelog
 
-本文件记录 Corollary / 明析 每个发布版本的变更。版本号遵循 `MAJOR.MINOR.PATCH`：
+本文件记录 有据 Agent 每个发布版本的变更。版本号遵循 `MAJOR.MINOR.PATCH`：
 演示版以 `0.x` 迭代，每个 `0.x.0` 只有一个主题，补丁只修缺陷不扩范围。
 
 ## [0.4.0] — AI 产品工作流与真实评测（2026-12-22）
@@ -19,6 +19,7 @@
 - **工作区备份/恢复**：共享工作流栏「备份」支持导出 JSON、导入（格式/版本/JSON/键名白名单校验、确认、非法不动现有数据）与清空；只作用于简报手改、PRD 表单/草稿、评测历史、反馈、回归 6 类数据，明确排除 API Key、上传 CSV 与语言偏好。
 - **证据引用可到达段落**：证据袋逐条展开引用（决策简报具体发现节、PRD 章节、黄金评测、差评回归）；点击 `?focus=` 深链滚动并聚焦目标段落；新反馈记录 `sourceEvidenceIds`，回归用例继承 `evidenceIds`。
 - **文档一致性**：README 旧术语统一为「简报协作 / 决策简报 / 决策简报预览」；早期设计稿加历史说明；新增 `ADR-013` 与 2 张新功能截图。
+- **品牌更名**：对外展示名由「明析 Corollary」统一为「有据 Agent」（English: Youju Agent），页面标题、品牌字标、助手提示、导出文件名与 README/设计文档同步；`corollary:*` 本地存储键、备份格式、Worker 名、线上域名与 GitHub 仓库 URL 保持技术兼容。
 - **叙事与界面**：首页/9 步指南/案例页讲清统一工作流；工作台前提提要；三入口约 1.1–1.4 秒的覆盖-停留-向内收拢过渡；次要入口按钮强化；决策简报命名统一。
 - **上线**：Cloudflare Workers + Assets，<https://corollary.mingxi-corollary.workers.dev/>；线上同源 `/zhipu-api/chat/completions` 桥接只转发官方智谱、不存 Key。
 

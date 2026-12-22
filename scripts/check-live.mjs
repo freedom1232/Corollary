@@ -33,6 +33,7 @@ await homePage.waitForSelector('.entry--primary');
 await homePage.waitForTimeout(750);
 const home = await homePage.evaluate(() => ({
   title: document.title,
+  brand: document.querySelector('.brand')?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
   heading: document.querySelector('.home-claim')?.textContent?.replace(/\s+/g, ' ').trim(),
   workflowSteps: document.querySelectorAll('.home-workflow-step').length,
   secondaryButtons: Array.from(document.querySelectorAll('.home-secondary .entry')).map((button) => {
@@ -168,6 +169,7 @@ const mobileWorkbench = await mobile.evaluate(() => ({
 }));
 
 check(home.heading?.includes('从证据到 AI 功能'), 'home: new hero claim is missing');
+check(home.title.includes('有据 Agent') && home.brand.includes('有据 Agent'), 'home: the Youju Agent brand/name is missing');
 check(home.workflowSteps === 4, 'home: four workflow stages are missing');
 check(home.secondaryButtons.length === 2 && home.secondaryButtons.every((button) => button.weight === '600'), 'home: secondary entry buttons are not emphasized');
 check(holding.hash === '#/workbench' && holding.destination && holding.preface && holding.overlay, 'transition: destination does not mount under the holding gate');

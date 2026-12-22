@@ -1,6 +1,6 @@
 # Real model evaluation record · Zhipu GLM-4-Flash · 2026-12-21
 
-This is the first real-model evaluation of Corollary, run in the user's Edge browser against the local app. The model was **Zhipu `glm-4-flash`**, using the user's own API key. The key is not included in this repository or in either exported run file.
+This is the first real-model evaluation of Youju Agent, run in the user's Edge browser against the local app. The model was **Zhipu `glm-4-flash`**, using the user's own API key. The key is not included in this repository or in either exported run file.
 
 ## Setup
 

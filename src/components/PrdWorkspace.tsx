@@ -166,7 +166,7 @@ export default function PrdWorkspace({ analysis, ctx, adopted, customInsights }:
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `${inputs.productName.trim().replace(/[\\/:*?"<>|]/g, '-') || 'corollary-ai-prd'}.md`;
+    anchor.download = `${inputs.productName.trim().replace(/[\\/:*?"<>|]/g, '-') || 'youju-agent-ai-prd'}.md`;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();

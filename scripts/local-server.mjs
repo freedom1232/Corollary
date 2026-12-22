@@ -88,6 +88,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`Corollary local preview: http://${host}:${port}`);
+  console.log(`Youju Agent local preview: http://${host}:${port}`);
   console.log('Zhipu bridge: /zhipu-api/chat/completions → https://open.bigmodel.cn/api/paas/v4/chat/completions');
 });

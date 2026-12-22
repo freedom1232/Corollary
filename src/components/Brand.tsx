@@ -25,19 +25,17 @@ export default function Brand({
   asLink?: boolean;
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
+  const displayName = lang === 'zh' ? '有据 Agent' : 'Youju Agent';
   const content = (
     <>
       <Mark />
-      <span className="brand-name">COROLLARY</span>
-      <span className="brand-cn" lang="zh-CN">
-        明析
-      </span>
+      <span className="brand-name">{displayName}</span>
     </>
   );
 
   if (!asLink) {
     return (
-      <span className="brand" aria-label={lang === 'zh' ? '明析 Corollary' : 'Corollary 明析'}>
+      <span className="brand" aria-label={displayName}>
         {content}
       </span>
     );
@@ -47,7 +45,7 @@ export default function Brand({
     <a
       href="#/"
       className="brand"
-      aria-label={lang === 'zh' ? '明析 Corollary，返回首页' : 'Corollary 明析, back to home'}
+      aria-label={lang === 'zh' ? `${displayName}，返回首页` : `${displayName}, back to home`}
       onClick={onClick}
     >
       {content}

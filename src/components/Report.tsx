@@ -340,7 +340,7 @@ export default function Report({
     }
     lines.push('', tx(reportCopy.source, lang), '');
     downloadMarkdown(
-      lang === 'zh' ? 'corollary-内容增长复盘.md' : 'corollary-content-growth-review.md',
+      lang === 'zh' ? 'youju-agent-内容增长复盘.md' : 'youju-agent-content-growth-review.md',
       lines.join('\n'),
     );
   };

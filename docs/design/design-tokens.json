@@ -1,6 +1,6 @@
 {
   "$schema": "https://design-tokens.org/schema.json",
-  "$description": "Corollary design tokens — macOS light water-glass over a warm-white canvas, lime / forest-green / dark-red field. Lime / forest green mark a human decision, primary action or growth; ink marks an instrument reading; dark red marks a decline. Glass panels float over the canvas; dark anchors hold key readings. No gradients, glow or emoji.",
+  "$description": "有据 Agent design tokens — macOS light water-glass over a warm-white canvas, lime / forest-green / dark-red field. Lime / forest green mark a human decision, primary action or growth; ink marks an instrument reading; dark red marks a decline. Glass panels float over the canvas; dark anchors hold key readings. No gradients, glow or emoji.",
   "color": {
     "neutral": {
       "0": { "$value": "#EDEAE7", "$type": "color", "$description": "Sunken surface: code, logs, changed rows" },

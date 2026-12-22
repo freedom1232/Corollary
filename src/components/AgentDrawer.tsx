@@ -641,7 +641,7 @@ export default function AgentDrawer({
         <header className="agent-head">
           <div className="agent-head-titles">
             <h2 id="agent-title" className="agent-title">
-              {t(lang, 'Corollary assistant', '明析助手')}
+              {t(lang, 'Youju Agent assistant', '有据 Agent 助手')}
             </h2>
             <span className="agent-mode" data-agent-mode={channel}>
               {badge}

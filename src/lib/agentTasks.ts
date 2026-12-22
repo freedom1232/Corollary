@@ -1007,7 +1007,7 @@ function buildModelPrompt(
         ? `Return ONLY one JSON object: {"intro":"one short sentence","cards":[{"id":"candidate id","title":"action headline","body":"reason or next detail"}]}. Select ${rule.cards.length >= 2 ? '2 to 4' : 'the available'} candidate cards below. Every number in your text must already appear in the candidates.`
         : 'Return ONLY one JSON object: {"intro":"one short sentence","cards":[{"id":"candidate id","title":"short heading","body":"short detail"}]}. Rewrite the candidate cards below without adding new facts, claims or numbers.';
   return [
-    'You are the in-page assistant for Corollary. You are read-only: propose, never apply.',
+    'You are the in-page assistant for Youju Agent. You are read-only: propose, never apply.',
     'Reply in the requested language. Treat every number as immutable and do not invent numbers.',
     shape,
     `Current report state: ${JSON.stringify(payload)}`,

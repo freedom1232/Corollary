@@ -1,4 +1,4 @@
-# 明析 Corollary
+# 有据 Agent
 
 > **每个结论，都有据可查。**
 
@@ -11,6 +11,8 @@
 - 上一版 v0.1.0（保留对照）：<https://corollary-mingxi.app.workbuddy.host/?sharecode=6RENE2CMAE>
 
 **源码仓库**：<https://github.com/freedom1232/Corollary>
+
+> 展示品牌：**有据 Agent**（English: **Youju Agent**）。2026-12-22 由「明析 Corollary」更名；`corollary:*` 本地存储键、备份格式 `corollary-workspace-backup`、Worker 名称、当前 workers.dev 域名与 GitHub 仓库 URL 作为技术标识继续沿用，以保持已有数据和历史链接兼容。
 
 > 产品研究原型，内置合成样本。全部分析在浏览器内完成，不依赖账号；默认不发任何外部请求。可选接入 OpenAI 兼容模型：Key 只保存在本机浏览器；智谱 GLM-4-Flash 通过同源桥接调用（本地 `preview:local` / Vite 代理，线上由 Cloudflare Worker 的 `/zhipu-api/*` 转发；智谱直连会被 CORS 拦截），Key 不会出现在仓库、Worker 日志或代理存储中。无 Key、离线或调用失败时自动回退本地规则模式。上传的 CSV 只留在本机浏览器。
 
@@ -171,10 +173,10 @@
 
 ## 线上部署（2026-12-22）
 
-- 当前线上：<https://corollary.mingxi-corollary.workers.dev/>（Cloudflare Workers + Assets；当前 Version ID `a9a7d18c-1b66-4ec4-bce7-cba77a7aa46c`，2026-12-22 第二轮发布；上一版 `cbc6950c-d590-41f8-89b5-bd96929d47c2` 已曾通过 live check）。
+- 当前线上：<https://corollary.mingxi-corollary.workers.dev/>（Cloudflare Workers + Assets；当前 Version ID `196110d6-50ea-4241-99da-97a83a2be3a3`，2026-12-22 品牌更名发布；上一版 `a9a7d18c-1b66-4ec4-bce7-cba77a7aa46c` 为备份/证据引用发布，`cbc6950c-d590-41f8-89b5-bd96929d47c2` 曾通过 live check）。
 - `worker/entry.js` 是线上同源模型桥接：只接受 `POST /zhipu-api/chat/completions`，将浏览器带来的 `Authorization` 转发到官方 `https://open.bigmodel.cn/api/paas/v4/chat/completions`，不存储、不记录 Key；无 Key 返回 401，跨源 Origin 返回 403。`wrangler.jsonc` 用 `assets.binding = ASSETS` 和 `run_worker_first: ['/zhipu-api/*']` 同时托管最新单文件构建与代理。
 - 部署命令：`pnpm deploy:cloudflare`；构建 `pnpm build` 后由 Wrangler 上传 `dist/` 与 Worker。
-- 线上回归：`pnpm check:live` 使用 Playwright 打开真实 workers.dev 地址，验证首页、入口过渡（holding 时目标页已挂载）、工作台前提提要、证据袋的引用深链、备份面板三项动作、决策简报、9 步指南、含真实评测的案例页、AI PRD 生成 10 节、AI 质量规则基线 8/8、反馈/红队/回归面板、无 Key 代理 401、390 手机无溢出、无 console error、无外部请求。上一版 `cbc...` 的 `check-live` 为 `failures: []`；本轮 `a9a7...` 发布后，当前部署机的 DNS/网络对 workers.dev 返回被污染地址、HTTPS 连接被重置，因此未能在此环境重跑浏览器线上回归；本地完整 QA 已通过（71 requests / `failures none`）。在可访问 workers.dev 的网络中运行 `pnpm check:live` 即可复核本轮新增项。
+- 线上回归：`pnpm check:live` 使用 Playwright 打开真实 workers.dev 地址，验证有据 Agent 品牌、首页、入口过渡（holding 时目标页已挂载）、工作台前提提要、证据袋的引用深链、备份面板三项动作、决策简报、9 步指南、含真实评测的案例页、AI PRD 生成 10 节、AI 质量规则基线 8/8、反馈/红队/回归面板、无 Key 代理 401、390 手机无溢出、无 console error、无外部请求。上一版 `cbc...` 的 `check-live` 为 `failures: []`；`a9a7...` 与品牌更名版 `196110d6...` 发布后，当前部署机的 DNS/网络对 workers.dev 返回被污染地址、HTTPS 连接被重置，因此未能在此环境重跑浏览器线上回归；品牌更名版本地完整 QA 已通过（71 requests / `failures none`）。在可访问 workers.dev 的网络中运行 `pnpm check:live` 即可复核。
 - 线上真实代理健康测试：从 workers.dev 同源发起一次 `glm-4-flash` 小请求（`max_tokens: 16`，仅回复 `OK`）返回 200 与 11 total tokens；不保存 Key、不将该小请求计作完整模型评测。
 
 ## 真实模型与质量回流（本轮新增）
@@ -226,7 +228,7 @@
 - 界面：React Bits B 档 9 组件源码移植（首页主/副标题模糊与滚动入场、读数与 KPI 计数、入口卡光斑与磁吸、读数卡玻璃折射、工作台列表入场、报告标题拆分入场、助手空态轮播引导句），颜色/圆角/阴影全部 Token 化；无 emoji、无紫粉渐变；reduce-motion 与打印下保持静态完整文本
 - 工程：无新增依赖；抽屉 `role=dialog aria-modal`、焦点进入与归还、Esc / 遮罩关闭、背景 `inert`、reduce-motion 降级；`dist/index.html` 2,295.6 kB（gzip 958.6 kB，其中 React Bits 移植约 +33 kB）
 
-Agent 工具层决策见 [docs/decisions/ADR-003-agent-tool-layer.md](docs/decisions/ADR-003-agent-tool-layer.md)，React Bits 组件移植决策见 [docs/decisions/ADR-004-react-bits-components.md](docs/decisions/ADR-004-react-bits-components.md)，五模式与确认式简报协作决策见 [docs/decisions/ADR-005-agent-workbench-modes.md](docs/decisions/ADR-005-agent-workbench-modes.md)，工作台窄屏与完整状态决策见 [docs/decisions/ADR-006-workbench-completion.md](docs/decisions/ADR-006-workbench-completion.md)，AI 评测/反馈/PRD 决策见 [docs/decisions/ADR-007-ai-product-lab.md](docs/decisions/ADR-007-ai-product-lab.md)，统一项目工作流决策见 [docs/decisions/ADR-008-project-workflow.md](docs/decisions/ADR-008-project-workflow.md)，真实模型评测与质量回流决策见 [docs/decisions/ADR-009-real-model-quality-loop.md](docs/decisions/ADR-009-real-model-quality-loop.md)，差评转回归用例决策见 [docs/decisions/ADR-010-feedback-regression-cases.md](docs/decisions/ADR-010-feedback-regression-cases.md)，工作台前提提要与入口过渡决策见 [docs/decisions/ADR-011-workbench-preface-and-entry-transition.md](docs/decisions/ADR-011-workbench-preface-and-entry-transition.md)，Cloudflare 部署决策见 [docs/decisions/ADR-012-cloudflare-deployment.md](docs/decisions/ADR-012-cloudflare-deployment.md)，工作区备份与证据引用决策见 [docs/decisions/ADR-013-workspace-backup-and-evidence-lineage.md](docs/decisions/ADR-013-workspace-backup-and-evidence-lineage.md)。
+Agent 工具层决策见 [docs/decisions/ADR-003-agent-tool-layer.md](docs/decisions/ADR-003-agent-tool-layer.md)，React Bits 组件移植决策见 [docs/decisions/ADR-004-react-bits-components.md](docs/decisions/ADR-004-react-bits-components.md)，五模式与确认式简报协作决策见 [docs/decisions/ADR-005-agent-workbench-modes.md](docs/decisions/ADR-005-agent-workbench-modes.md)，工作台窄屏与完整状态决策见 [docs/decisions/ADR-006-workbench-completion.md](docs/decisions/ADR-006-workbench-completion.md)，AI 评测/反馈/PRD 决策见 [docs/decisions/ADR-007-ai-product-lab.md](docs/decisions/ADR-007-ai-product-lab.md)，统一项目工作流决策见 [docs/decisions/ADR-008-project-workflow.md](docs/decisions/ADR-008-project-workflow.md)，真实模型评测与质量回流决策见 [docs/decisions/ADR-009-real-model-quality-loop.md](docs/decisions/ADR-009-real-model-quality-loop.md)，差评转回归用例决策见 [docs/decisions/ADR-010-feedback-regression-cases.md](docs/decisions/ADR-010-feedback-regression-cases.md)，工作台前提提要与入口过渡决策见 [docs/decisions/ADR-011-workbench-preface-and-entry-transition.md](docs/decisions/ADR-011-workbench-preface-and-entry-transition.md)，Cloudflare 部署决策见 [docs/decisions/ADR-012-cloudflare-deployment.md](docs/decisions/ADR-012-cloudflare-deployment.md)，工作区备份与证据引用决策见 [docs/decisions/ADR-013-workspace-backup-and-evidence-lineage.md](docs/decisions/ADR-013-workspace-backup-and-evidence-lineage.md)，品牌更名决策见 [docs/decisions/ADR-014-brand-rename-youju-agent.md](docs/decisions/ADR-014-brand-rename-youju-agent.md)。
 
 ## v0.2.0 打磨版做了什么
 
